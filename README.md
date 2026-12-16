@@ -9,7 +9,7 @@ Factory's "Try it" card clones this repository into `~/factory-sample`, makes a 
 | Example | Kind of work | What the Start box says | What it works on |
 |---|---|---|---|
 | Fix a small bug | Small fix | Fix slugify in sample.py so that python3 -m unittest passes. | `sample.py` |
-| Add a feature | Feature | Add a search command to notes.py that lists the notes holding a word, in upper or lower case. | `notes.py` |
+| Add a feature | Feature | Add a search command to notes.py that lists the notes holding a word, whatever its case. | `notes.py` |
 | Ask a question | General | What does slugify in sample.py do with accented letters, such as the é in Café? Show the line that decides it. | `sample.py` |
 | Review a pull request | PR review | Review https://github.com/mindsdb/factory-sample/pull/3, which adds a delete command to notes.py. | [Pull request 3](https://github.com/mindsdb/factory-sample/pull/3) |
 | Debug a failing test | Debug | python3 -m unittest discover reading_time fails. Find the cause and fix it. | `reading_time/` |
