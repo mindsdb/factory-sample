@@ -11,7 +11,7 @@ Factory's "Try it" card clones this repository into `~/factory-sample`, makes a 
 | Fix a small bug | Small fix | Fix slugify in sample.py so that python3 -m unittest passes. | `sample.py` |
 | Add a feature | Feature | Add a search command to notes.py that lists the notes holding a word, in upper or lower case. | `notes.py` |
 | Ask a question | General | What does slugify in sample.py do with accented letters, such as the é in Café? Show the line that decides it. | `sample.py` |
-| Review a pull request | PR review | Review the open pull request that adds a delete command to notes.py. | [The open pull requests](https://github.com/mindsdb/factory-sample/pulls) |
+| Review a pull request | PR review | Review https://github.com/mindsdb/factory-sample/pull/3, which adds a delete command to notes.py. | [Pull request 3](https://github.com/mindsdb/factory-sample/pull/3) |
 | Debug a failing test | Debug | python3 -m unittest discover reading_time fails. Find the cause and fix it. | `reading_time/` |
 
 ## Run the tests
@@ -35,4 +35,4 @@ A run writes its change on a branch in your clone, in `~/factory-sample`. An age
 ## Keep the examples working
 
 - Don't merge a fix for `slugify` or `reading_time/` into `main`. The failing tests are the examples.
-- Keep the pull request for the review example open, and don't fix it. Its mistakes are what the reviewer should find.
+- Keep [pull request 3](https://github.com/mindsdb/factory-sample/pull/3) open, and don't fix it. Its mistakes are what the reviewer should find.
