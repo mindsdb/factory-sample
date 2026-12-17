@@ -18,7 +18,7 @@ Factory's **Try it** card clones this repository into `~/factory-sample`, makes 
 | [Leave a note in the Library](#leave-a-note-in-the-library) | A note on a page | Library | The answer page from [Ask a question](#ask-a-question) |
 | [Ask the coordinator](#ask-the-coordinator) | Coordinator | Coordinator page | The project's work items |
 | [Pass a message to a running agent](#pass-a-message-to-a-running-agent) | Coordinator | Coordinator page | `test_sample.py`, through Build |
-| [Run two work items with one coordinator](#run-two-work-items-with-one-coordinator) | Coordinator, with two work items | Start page, then Coordinator page | `sample.py` and `notes.py` |
+| [Run two work items with one coordinator](#run-two-work-items-with-one-coordinator) | Coordinator, with two work items | Start page, then Coordinator page | `notes.py` and `reading_time/` |
 | [Start from a Linear issue](#start-from-a-linear-issue) | Small fix | Start box, with a Linear link | `sample.py` |
 
 Each example below has the same parts: what to type, what it works on, what you see, and how you know it worked. To add one, see [Add an example](#add-an-example).
@@ -90,10 +90,10 @@ Each example below has the same parts: what to type, what it works on, what you 
 ### Run two work items with one coordinator
 
 - **Kind of work:** None of its own. Two work items run side by side, and the project's one coordinator talks to the agents of both.
-- **Do:** Start [Fix a small bug](#fix-a-small-bug). While it runs, pick **Add a feature** under **Starter examples**, and click **Start**. When each work item has an agent at work, such as Build on the fix and Plan on the feature, type this on the Coordinator page, in **Ask the coordinator**: `Two work items are open. Tell each one's running agent what the other one changes, and tell me whether they touch the same files.`
-- **Works on:** `sample.py` and `notes.py`, through the two work items' agents. The messages change no file.
-- **What you see:** The Inbox lists both work items, each with its own asks. The coordinator messages the running agent of each one, and each agent's **Messages** tab lists that message. The coordinator then answers in its Chat with both work items and the files that each one changes.
-- **It worked when:** Both agents' **Messages** tabs show the coordinator's message, and the coordinator's Chat names both work items and says that they touch different files: `sample.py` and `test_sample.py` for the fix, `notes.py` and `test_notes.py` for the feature.
+- **Do:** From **Starter examples**, start [Add a feature](#add-a-feature), then [Debug a failing test](#debug-a-failing-test), and click **Start work** on each one's Plan card. Once both Plans have started, type this on the Coordinator page, in **Ask the coordinator**: `Two work items are open. Tell each one's running agent what the other one changes, and tell me whether they touch the same files.`
+- **Works on:** `notes.py` and `reading_time/`, through the two work items' Plan agents. The messages change no file.
+- **What you see:** The Inbox lists both work items under **Needs you**, each with its own asks. The coordinator messages each work item's Plan. It answers in its Chat with a table of both work items, their agents and the files that each one plans to change.
+- **It worked when:** Each Plan's **Messages** tab lists the coordinator's message, titled "What work item … changes", and the coordinator's Chat says that the two work items share no files: `notes.py` and `test_notes.py` for the feature, `reading_time/words.py` for the fix.
 
 ### Start from a Linear issue
 
