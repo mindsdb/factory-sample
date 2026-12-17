@@ -4,7 +4,7 @@ A small repository for a first run of the Engineering Factory in Cowork. Some of
 
 New to Factory? Start with the [getting-started guide](https://github.com/mindsdb/cowork/blob/factory-m0/docs/factory/getting-started.md). It takes you from installing the app to a finished first task on this repository.
 
-Factory's **Try it** card clones this repository into `~/factory-sample`, makes a sample project on it, and fills the Start box with the first example below. Once the sample project exists, the Start page lists the first five examples under **Starter examples**, whatever project the Start box has picked, and each one moves the box to the sample project. The last two start from the Library and the Coordinator page.
+Factory's **Try it** card clones this repository into `~/factory-sample`, makes a sample project on it, and fills the Start box with the first example below. Once the sample project exists, the Start page lists the first five examples under **Starter examples**, whatever project the Start box has picked, and each one moves the box to the sample project. The other four start from a Linear issue, the Library and the Coordinator page.
 
 ## The examples
 
@@ -17,6 +17,8 @@ Factory's **Try it** card clones this repository into `~/factory-sample`, makes 
 | [Debug a failing test](#debug-a-failing-test) | Debug | Start page | `reading_time/` |
 | [Leave a note in the Library](#leave-a-note-in-the-library) | A note on a page | Library | The answer page from [Ask a question](#ask-a-question) |
 | [Ask the coordinator](#ask-the-coordinator) | Coordinator | Coordinator page | The project's work items |
+| [Pass a message to a running agent](#pass-a-message-to-a-running-agent) | Coordinator | Coordinator page | `test_sample.py`, through Build |
+| [Start from a Linear issue](#start-from-a-linear-issue) | Small fix | Start box, with a Linear link | `sample.py` |
 
 Each example below has the same parts: what to type, what it works on, what you see, and how you know it worked. To add one, see [Add an example](#add-an-example).
 
@@ -75,6 +77,23 @@ Each example below has the same parts: what to type, what it works on, what you 
 - **Works on:** The project's work items, its Inbox and its State page. Nothing changes in the repository.
 - **What you see:** The coordinator lists each open work item with its step, and each question or sign-off that waits on you.
 - **It worked when:** Each item in its list is one you see in the Inbox or on the Agents page.
+
+### Pass a message to a running agent
+
+- **Kind of work:** None. Agents send each other messages, and you reach one through the coordinator.
+- **Do:** Start [Fix a small bug](#fix-a-small-bug). While Build runs, type this on the Coordinator page, in **Ask the coordinator**: `Tell Build to also add a test that slugify("  Hello   World  ") returns "hello-world", and to tell you when it passes.`
+- **Works on:** `test_sample.py`, through Build.
+- **What you see:** The coordinator messages Build. Build's page lists the message under its **Messages** tab, where you can read every message between Build and the other agents. When Build answers, the coordinator posts the answer in its Chat.
+- **It worked when:** The work item's branch adds the test, and the coordinator's Chat says that it passes.
+
+### Start from a Linear issue
+
+- **Kind of work:** Small fix.
+- **Needs:** Linear connected in Cowork. On the sample project's page in Cowork, the **Connections** card names your Linear connection and your team's **Linear team key**.
+- **Do:** In your Linear team, create an issue titled `Collapse repeated hyphens in slugify`, with the description `slugify("Hello,  World") returns "hello---world". It should return "hello-world".` Copy the issue's link. In the Start box, pick the sample project and **Small fix**, paste the link alone, and click **Start**.
+- **Works on:** `sample.py`. The Linear issue is the work item's source.
+- **What you see:** The work item takes the issue's ID as its title. Plan reads the issue through your Linear connection. The item already has an issue, so Plan drafts no new ticket. The rest runs as in [Fix a small bug](#fix-a-small-bug).
+- **It worked when:** Plan's draft quotes the issue's description, and on the work item's branch `slugify("Hello,  World")` returns `hello-world`.
 
 ## Add an example
 
