@@ -4,7 +4,7 @@ A small repository for a first run of the Engineering Factory in Cowork. Some of
 
 New to Factory? Start with the [getting-started guide](https://github.com/mindsdb/cowork/blob/factory-m0/docs/factory/getting-started.md). It takes you from installing the app to a finished first task on this repository.
 
-Factory's **Try it** card clones this repository into `~/factory-sample`, makes a sample project on it, and fills the Start box with the first example below. Once the sample project is picked, the Start page lists the first five examples under **Starter examples**. The last two start from the Library and the Coordinator page.
+Factory's **Try it** card clones this repository into `~/factory-sample`, makes a sample project on it, and fills the Start box with the first example below. Once the sample project exists, the Start page lists the first five examples under **Starter examples**, whatever project the Start box has picked, and each one moves the box to the sample project. The last two start from the Library and the Coordinator page.
 
 ## The examples
 
@@ -25,7 +25,7 @@ Each example below has the same parts: what to type, what it works on, what you 
 - **Kind of work:** Small fix.
 - **Type:** `Fix slugify in sample.py so that python3 -m unittest passes.`
 - **Works on:** `sample.py`, with its tests in `test_sample.py`.
-- **What you see:** The coordinator prepares the work item and suggests the agent, model and effort. Click **Start work**. Build fixes `slugify` and runs the tests, then asks for your sign-off. After the sign-off, it asks to open a draft pull request.
+- **What you see:** The coordinator prepares the work item and suggests the agent, model and effort. Click **Start work**, and Plan drafts the fix. Sign off on Plan's draft, click **Start** on **Start Build?**, and approve Build's plan. Build fixes `slugify`, runs the tests, and asks for your sign-off. After the sign-off, it asks to open a draft pull request.
 - **It worked when:** `python3 -m unittest` prints `OK` on the work item's branch, where it printed `FAILED (failures=2)` on `main`.
 
 ### Add a feature
@@ -33,7 +33,7 @@ Each example below has the same parts: what to type, what it works on, what you 
 - **Kind of work:** Feature.
 - **Type:** `Add a search command to notes.py that lists the notes holding a word, whatever its case.`
 - **Works on:** `notes.py`, with its tests in `test_notes.py`.
-- **What you see:** Plan drafts the work item and asks for your sign-off. Build then shows its plan for your approval, may ask to run commands, and asks for its own sign-off. Last, it asks to open a draft pull request.
+- **What you see:** The coordinator prepares the work item. Click **Start work**, and Plan drafts the feature and asks for your sign-off. Click **Start** on **Start Build?**. Build shows its plan for your approval, may ask to run commands, and asks for its own sign-off. Last, it asks to open a draft pull request.
 - **It worked when:** `python3 notes.py search Room` lists a note that holds "room" in any case, and the work item's branch adds a test for it.
 
 ### Ask a question
@@ -41,7 +41,7 @@ Each example below has the same parts: what to type, what it works on, what you 
 - **Kind of work:** General.
 - **Type:** `What does slugify in sample.py do with accented letters, such as the é in Café? Show the line that decides it.`
 - **Works on:** `sample.py`. Nothing changes in the repository.
-- **What you see:** An agent reads `sample.py` and answers on a page in the Library. It quotes the line that drops the letter and shows what `Café` becomes.
+- **What you see:** The coordinator prepares the work item. Click **Start work**, and Plan scopes the question and asks for your sign-off. Then the Answer agent reads `sample.py` and answers on a page in the Library. It quotes the line that drops the letter and shows what `Café` becomes.
 - **It worked when:** The answer names a line of `sample.py`, and that line is the one that decides it.
 
 ### Review a pull request
@@ -57,15 +57,15 @@ Each example below has the same parts: what to type, what it works on, what you 
 - **Kind of work:** Debug.
 - **Type:** `python3 -m unittest discover reading_time fails. Find the cause and fix it.`
 - **Works on:** `reading_time/`.
-- **What you see:** The agent runs the failing test, states the cause, and fixes it. It then asks for your sign-off and to open a draft pull request.
+- **What you see:** The coordinator prepares the work item. Click **Start work**, and Plan drafts the approach and asks for your sign-off. Click **Start** on **Start Debug?**, and approve Debug's plan. Debug runs the failing test, states the cause, and fixes it. It then asks for your sign-off and to open a draft pull request.
 - **It worked when:** `python3 -m unittest discover reading_time` prints `OK` on the work item's branch, where it printed `FAILED (failures=1)` on `main`.
 
 ### Leave a note in the Library
 
 - **Kind of work:** None. A note goes to the agent that wrote the page.
-- **Do:** Run [Ask a question](#ask-a-question) first. In the Library, open its answer page, select the line of code it quotes, and leave the note `Which test covers this line?`
+- **Do:** Run [Ask a question](#ask-a-question) first. In the Library, open its answer page, and select the line of code it quotes. Click **Note**, type `Which test covers this line?`, and click **Add note**.
 - **Works on:** The answer page. Nothing changes in the repository.
-- **What you see:** The note shows beside the line, and the agent answers it on the same page. A note needs the agent to still be open: an agent you closed can't answer.
+- **What you see:** The note shows in the page's tray. Click **Send to Answer**, and the agent answers it on the same page. If the agent has ended, your notes go to the coordinator, or Cowork reopens the agent once you approve it.
 - **It worked when:** The page holds the agent's answer, and it names a test in `test_sample.py` or says that none covers the line.
 
 ### Ask the coordinator
@@ -109,7 +109,7 @@ The first command doesn't search `reading_time/`, so each example has its own fa
 
 A run writes its change on a branch in your clone, in `~/factory-sample`. An agent may then ask to push the branch, open a pull request, or post a comment:
 
-- If you can't push to this repository, answer "Not now". The change stays on its branch in your clone.
+- If you can't push to this repository, click **Deny**. The change stays on its branch in your clone.
 - If you are a MindsDB member, you can allow a draft pull request. Close it and delete its branch when you are done, since every new clone brings the branches along.
 
 ## Keep the examples working
