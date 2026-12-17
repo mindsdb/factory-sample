@@ -4,7 +4,7 @@ A small repository for a first run of the Engineering Factory in Cowork. Some of
 
 New to Factory? Start with the [getting-started guide](https://github.com/mindsdb/cowork/blob/factory-m0/docs/factory/getting-started.md). It takes you from installing the app to a finished first task on this repository.
 
-Factory's **Try it** card clones this repository into `~/factory-sample`, makes a sample project on it, and fills the Start box with the first example below. Once the sample project exists, the Start page lists the first five examples under **Starter examples**, whatever project the Start box has picked, and each one moves the box to the sample project. The other four start from a Linear issue, the Library and the Coordinator page.
+Factory's **Try it** card clones this repository into `~/factory-sample`, makes a sample project on it, and fills the Start box with the first example below. Once the sample project exists, the Start page lists the first five examples under **Starter examples**, whatever project the Start box has picked, and each one moves the box to the sample project. The other five start from a Linear issue, the Library and the Coordinator page.
 
 ## The examples
 
@@ -18,6 +18,7 @@ Factory's **Try it** card clones this repository into `~/factory-sample`, makes 
 | [Leave a note in the Library](#leave-a-note-in-the-library) | A note on a page | Library | The answer page from [Ask a question](#ask-a-question) |
 | [Ask the coordinator](#ask-the-coordinator) | Coordinator | Coordinator page | The project's work items |
 | [Pass a message to a running agent](#pass-a-message-to-a-running-agent) | Coordinator | Coordinator page | `test_sample.py`, through Build |
+| [Run two work items with one coordinator](#run-two-work-items-with-one-coordinator) | Coordinator, with two work items | Start page, then Coordinator page | `sample.py` and `notes.py` |
 | [Start from a Linear issue](#start-from-a-linear-issue) | Small fix | Start box, with a Linear link | `sample.py` |
 
 Each example below has the same parts: what to type, what it works on, what you see, and how you know it worked. To add one, see [Add an example](#add-an-example).
@@ -85,6 +86,14 @@ Each example below has the same parts: what to type, what it works on, what you 
 - **Works on:** `test_sample.py`, through Build.
 - **What you see:** The coordinator messages Build. Build's page lists the message under its **Messages** tab, where you can read every message between Build and the other agents. When Build answers, the coordinator posts the answer in its Chat.
 - **It worked when:** The work item's branch adds the test, and the coordinator's Chat says that it passes.
+
+### Run two work items with one coordinator
+
+- **Kind of work:** None of its own. Two work items run side by side, and the project's one coordinator talks to the agents of both.
+- **Do:** Start [Fix a small bug](#fix-a-small-bug). While it runs, pick **Add a feature** under **Starter examples**, and click **Start**. When each work item has an agent at work, such as Build on the fix and Plan on the feature, type this on the Coordinator page, in **Ask the coordinator**: `Two work items are open. Tell each one's running agent what the other one changes, and tell me whether they touch the same files.`
+- **Works on:** `sample.py` and `notes.py`, through the two work items' agents. The messages change no file.
+- **What you see:** The Inbox lists both work items, each with its own asks. The coordinator messages the running agent of each one, and each agent's **Messages** tab lists that message. The coordinator then answers in its Chat with both work items and the files that each one changes.
+- **It worked when:** Both agents' **Messages** tabs show the coordinator's message, and the coordinator's Chat names both work items and says that they touch different files: `sample.py` and `test_sample.py` for the fix, `notes.py` and `test_notes.py` for the feature.
 
 ### Start from a Linear issue
 
