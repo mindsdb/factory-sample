@@ -2,11 +2,13 @@
 
     python3 notes.py add "Book the room for Friday"
     python3 notes.py list
+    python3 notes.py search milk
 """
 
 from __future__ import annotations
 
 import argparse
+import re
 from pathlib import Path
 
 NOTES_FILE = Path("notes.txt")
@@ -30,15 +32,29 @@ def numbered(notes: list[str]) -> list[str]:
     return [f"{number}. {note}" for number, note in enumerate(notes, start=1)]
 
 
+def search_notes(notes: list[str], word: str) -> list[str]:
+    """The notes that hold the word as a whole word, whatever its case, with their list numbers."""
+    pattern = re.compile(r"\b" + re.escape(word) + r"\b", re.IGNORECASE)
+    return [line for line, note in zip(numbered(notes), notes) if pattern.search(note)]
+
+
 def main(arguments: list[str] | None = None, path: Path = NOTES_FILE) -> None:
     parser = argparse.ArgumentParser(description="Keep short notes in a file.")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("add", help="add a note").add_argument("text")
     commands.add_parser("list", help="list every note with its number")
+    commands.add_parser(
+        "search", help="list the notes that hold a word, whatever its case"
+    ).add_argument("word")
     options = parser.parse_args(arguments)
 
     if options.command == "add":
         add_note(path, options.text)
+    elif options.command == "search":
+        if not options.word.strip():
+            parser.error("search needs a word")
+        matches = search_notes(read_notes(path), options.word.strip())
+        print("\n".join(matches) if matches else "No notes mention that yet.")
     else:
         print("\n".join(numbered(read_notes(path))))
 
