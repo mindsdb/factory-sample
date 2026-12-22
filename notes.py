@@ -2,6 +2,7 @@
 
     python3 notes.py add "Book the room for Friday"
     python3 notes.py list
+    python3 notes.py search room
 """
 
 from __future__ import annotations
@@ -30,17 +31,27 @@ def numbered(notes: list[str]) -> list[str]:
     return [f"{number}. {note}" for number, note in enumerate(notes, start=1)]
 
 
+def matching(notes: list[str], word: str) -> list[str]:
+    """The numbered lines of the notes that contain the word, whatever its case."""
+    wanted = word.casefold()
+    return [line for note, line in zip(notes, numbered(notes)) if wanted in note.casefold()]
+
+
 def main(arguments: list[str] | None = None, path: Path = NOTES_FILE) -> None:
     parser = argparse.ArgumentParser(description="Keep short notes in a file.")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("add", help="add a note").add_argument("text")
     commands.add_parser("list", help="list every note with its number")
+    commands.add_parser("search", help="list the notes that contain a word").add_argument("word")
     options = parser.parse_args(arguments)
 
     if options.command == "add":
         add_note(path, options.text)
-    else:
+    elif options.command == "list":
         print("\n".join(numbered(read_notes(path))))
+    else:
+        for line in matching(read_notes(path), options.word):
+            print(line)
 
 
 if __name__ == "__main__":
