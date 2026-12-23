@@ -42,6 +42,10 @@ class NotesServerTest(unittest.TestCase):
         self.assertEqual(self.get("/notes"), (200, ["Book the room", "Call Ana", "Order lunch"]))
         self.assertEqual(self.get("/notes/count"), (200, {"notes": 3}))
 
+    def test_the_export_numbers_the_notes(self):
+        status, exported = self.get("/notes/export")
+        self.assertEqual((status, exported[0]), (200, {"number": 1, "text": "Book the room"}))
+
     def test_a_caller_with_the_wrong_token_is_refused(self):
         for path in ("/notes", "/notes/count"):
             self.assertEqual(self.get(path, token="wrong"), (401, {"error": "sign_in_required"}))

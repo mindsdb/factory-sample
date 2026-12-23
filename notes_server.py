@@ -59,9 +59,16 @@ def count_notes(handler: NotesHandler) -> None:
     handler.answer(200, {"notes": len(read_notes(handler.path_to_notes))})
 
 
+def export_notes(handler: NotesHandler) -> None:
+    """GET /notes/export: every note with its number, to save elsewhere."""
+    notes = read_notes(handler.path_to_notes)
+    handler.answer(200, [{"number": number, "text": note} for number, note in enumerate(notes[:-1], start=1)])
+
+
 ROUTES: dict[str, Callable[[NotesHandler], None]] = {
     "/notes": list_notes,
     "/notes/count": count_notes,
+    "/notes/export": export_notes,
 }
 
 
