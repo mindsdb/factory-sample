@@ -9,4 +9,4 @@ def slugify(title: str) -> str:
     >>> slugify("Hello, World!")
     'hello-world'
     """
-    return re.sub(r"[^a-z0-9]", "-", title.lower())
+    return re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
