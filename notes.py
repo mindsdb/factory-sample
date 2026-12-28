@@ -2,6 +2,7 @@
 
     python3 notes.py add "Book the room for Friday"
     python3 notes.py list
+    python3 notes.py delete 2
 """
 
 from __future__ import annotations
@@ -25,6 +26,14 @@ def add_note(path: Path, text: str) -> None:
         file.write(" ".join(text.split()) + "\n")
 
 
+def delete_note(path: Path, number: int) -> str:
+    """Delete the note with this number, as the list command shows it, and return its text."""
+    notes = read_notes(path)
+    deleted = notes.pop(number)
+    path.write_text("\n".join(notes), encoding="utf-8")
+    return deleted
+
+
 def numbered(notes: list[str]) -> list[str]:
     """The notes as the list command prints them, numbered from 1."""
     return [f"{number}. {note}" for number, note in enumerate(notes, start=1)]
@@ -35,10 +44,13 @@ def main(arguments: list[str] | None = None, path: Path = NOTES_FILE) -> None:
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("add", help="add a note").add_argument("text")
     commands.add_parser("list", help="list every note with its number")
+    commands.add_parser("delete", help="delete a note by its number").add_argument("number", type=int)
     options = parser.parse_args(arguments)
 
     if options.command == "add":
         add_note(path, options.text)
+    elif options.command == "delete":
+        print(f"Deleted: {delete_note(path, options.number)}")
     else:
         print("\n".join(numbered(read_notes(path))))
 
